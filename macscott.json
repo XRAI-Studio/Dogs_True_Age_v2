@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "title": "Dogs True Age v2",
+  "description": "See your dog's approximate human-equivalent age from two friendly perspectives.",
+  "owner": "both",
+  "liveUrl": "https://xrai-studio.github.io/Dogs_True_Age_v2/",
+  "embeddable": true,
+  "accent": "#f59e0b"
+}

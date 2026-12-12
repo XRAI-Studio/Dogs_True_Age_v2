@@ -18,4 +18,6 @@ npm run smoke:subpath
 npm run smoke:browser
 ```
 
-The application has no backend, database, accounts, or client-side router. See [DEPLOYMENT.md](./DEPLOYMENT.md) for root and `/apps/` hosting details.
+The application has no backend, database, accounts, or client-side router.
+
+Live at <https://xrai-studio.github.io/Dogs_True_Age_v2/>, and in the MacScott apps catalog. Every push to `main` deploys it; see [DEPLOYMENT.md](./DEPLOYMENT.md).

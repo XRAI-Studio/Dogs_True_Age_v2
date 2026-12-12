@@ -1,33 +1,33 @@
 # Deployment
 
-The single production artifact is `dist/`. Vite uses `base: './'`, so the same build works at a domain root and beneath a trailing-slash subpath.
+## Where it runs
 
-## Build
+The app is a static site served by GitHub Pages at
+<https://xrai-studio.github.io/Dogs_True_Age_v2/>.
+
+Every push to `main` runs `.github/workflows/pages.yml`, which installs, tests, builds and
+force-pushes `dist/` to the `gh-pages` branch. You can also run it by hand from the Actions
+tab ("Deploy to GitHub Pages"). GitHub Pages must be set to serve the `gh-pages` branch
+(Settings, Pages, "Deploy from a branch").
+
+Vite uses `base: './'`, so the same build works at a domain root and under a subpath such
+as `/Dogs_True_Age_v2/`.
+
+## MacScott apps catalog
+
+The app shows on `scott.macscott.net/apps` and `alexander.macscott.net/apps` because this
+repo has the `macscott-app` topic and a valid `macscott.json` on `main`. The catalog
+(`XRAI-Studio/macscott-sites`) reads the manifest and embeds the app from its `liveUrl`;
+nothing is copied to the showcase. The catalog refreshes about once an hour.
+
+## Checks
 
 ```bash
 npm ci
 npm test
 npm run build
-npm run smoke:subpath
-npm run smoke:browser
+npm run smoke:subpath   # serves dist/ under a subpath and checks the assets load
+npm run smoke:browser   # runs the built app under a subpath in Chromium
 ```
 
-## Vercel root or preview
-
-- Build command: `npm run build`
-- Output directory: `dist`
-- No framework router or rewrite is required.
-
-## `scott.macscott.net/apps/`
-
-Copy the contents of `dist/` into the server directory exposed as `/apps/`. Configure the host or reverse proxy to redirect the slashless `/apps` request to `/apps/` before serving the page. This redirect is required because relative asset URLs resolve against the current URL.
-
-Example Nginx rule:
-
-```nginx
-location = /apps {
-    return 308 /apps/;
-}
-```
-
-Then serve static files from `/apps/` normally. `npm run smoke:subpath` reproduces this redirect and checks emitted assets. `npm run smoke:browser` additionally runs the production React bundle under `/apps/` in Chromium and exercises calculation, loading, fallback, and rapid-request behavior.
+`.github/workflows/ci.yml` runs all four on every push and pull request.

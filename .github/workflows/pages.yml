@@ -12,11 +12,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: pages
+  group: gh-pages-deploy
   cancel-in-progress: false
 
 jobs:
   deploy:
+    # A manual run from another branch must not publish that branch.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,6 +29,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - run: npm run smoke:subpath
       - name: Push dist/ to gh-pages
         working-directory: dist
         env:

@@ -7,4 +7,5 @@
 
 The older branches (`1st_web` with its FastAPI + MongoDB backend, and the vanilla
 `feature/dog-age-website` calculator) and the `feature/jazz-rebuild` branch where this
-rebuild started are gone from GitHub. Their history lives on in `main`.
+rebuild started are gone from GitHub. Only the rebuild's history is in `main`; the legacy
+code survives only in local clones, if any.

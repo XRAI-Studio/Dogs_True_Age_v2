@@ -1,6 +1,8 @@
 # Plan: Rebuild "True Dog Age" as a jazzed-up, frontend-only static web app
 _Locked via grill — by Claude + Scott (XRAI Studio). Hardened via Codex review (Round 1)._
 
+> **Status (Dec 12, 2026): built and live.** The app is on `main`, served by GitHub Pages and listed in the MacScott apps catalog through `macscott.json`. Hosting changed from the plan below: GitHub Pages replaced Vercel, and the catalog embeds the app instead of copying it to `/apps`. See `DEPLOYMENT.md`.
+
 ## Goal
 Turn the existing `1st_web` "True Dog Age" prototype into an eye-catching, friendly, informative static web app that converts a dog's real age + breed into a human-equivalent age. Drop the Python/MongoDB backend entirely; the app becomes a Vite + React + Tailwind + shadcn static site with a local, source-verified breed dataset and dog.ceo photos fetched client-side. It ships two complementary age readings (a nonlinear "dog's point of view" age and a linear "our point of view" life-fraction age), a "playful vet-office charm" visual identity, a searchable breed picker, and a life-stage badge + life-progress bar. It must run both on Vercel and under the subpath `https://scott.macscott.net/apps`.
 
